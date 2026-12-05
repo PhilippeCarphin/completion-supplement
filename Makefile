@@ -18,7 +18,7 @@ install:$(modulefile)
 	install -D -m 644 $(modulefile) $(DESTDIR)$(MODULE_DESTINATION)/completion-supplement-cmc
 
 $(modulefile):$(modulefile).in
-	sed 's|PREFIX|$(PWD)|g' $^ >$@
+	sed 's|@PREFIX@|$(PREFIX)|g' $^ >$@
 
 install-dev:$(modulefile)
 	mkdir -p $(DESTDIR)$(PREFIX)/share/bash-completion/completions $(DESTDIR)$(MODULE_DESTINATION)

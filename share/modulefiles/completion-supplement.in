@@ -5,4 +5,4 @@ proc ModulesHelp {} {
 }
 module-whatis "completion-supplement-cmc is a set of bash completion files"
 
-prepend-path XDG_DATA_DIRS PREFIX/share
+prepend-path XDG_DATA_DIRS @PREFIX@/share
