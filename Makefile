@@ -1,5 +1,6 @@
 completions=$(wildcard share/bash-completion/completions/*.bash)
 PREFIX ?= $(HOME)/.local
+MODULE_DESTINATION ?= $(PREFIX)/share/modulefiles
 
 moduledir=share/modulefiles
 modulefile=$(moduledir)/completion-supplement
@@ -14,12 +15,12 @@ all: $(modulefile)
 
 install:$(modulefile)
 	for comp in $(completions) ; do install -vD -m 644 $${comp} $(DESTDIR)$(PREFIX)/$${comp} ; done
-	install -D -m 644 $(modulefile) $(DESTDIR)$(PREFIX)/share/modulefiles/completion-supplement-cmc
+	install -D -m 644 $(modulefile) $(DESTDIR)$(MODULE_DESTINATION)/completion-supplement-cmc
 
 $(modulefile):$(modulefile).in
 	sed 's|PREFIX|$(PWD)|g' $^ >$@
 
 install-dev:$(modulefile)
-	mkdir -p $(DESTDIR)$(PREFIX)/share/bash-completion/completions $(DESTDIR)$(PREFIX)/share/modulefiles
+	mkdir -p $(DESTDIR)$(PREFIX)/share/bash-completion/completions $(DESTDIR)$(MODULE_DESTINATION)
 	for comp in $(completions) ; do ln -snfv $(PWD)/$${comp} $(DESTDIR)$(PREFIX)/$${comp} ; done
-	ln -snf $(PWD)/$(modulefile) $(DESTDIR)$(PREFIX)/share/modulefiles/completion-supplement
+	ln -snf $(PWD)/$(modulefile) $(DESTDIR)$(MODULE_DESTINATION)/completion-supplement-cmc
